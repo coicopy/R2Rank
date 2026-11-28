@@ -1,0 +1,11 @@
+type_rank,overall_rank,miRNA,pancreatic_cancer_evidence,PMID_or_PMCID
+1,4,hsa-miR-628-3p,Functional; BPTF / c-MYC context,36068586
+2,5,hsa-miR-142-3p,Functional; HSPA1B targeting,23635652
+3,6,hsa-miR-1292-5p,Exact-strand PDAC functional evidence not established,—
+4,7,hsa-miR-335-5p,Functional; MET targeting,27822425
+5,8,hsa-miR-590-5p,Functional; RMND5A-related migration,34079591
+6,9,hsa-miR-184,Functional; context-dependent direction,32914707; PMC4680363
+7,10,hsa-miR-206,Functional; KRAS and ANXA2 targeting,25500542
+8,11,hsa-miR-484,Functional; signaling and metabolism,37944835
+9,13,hsa-miR-135a-3p,Exploratory tissue-expression evidence,29050264
+10,14,hsa-miR-128-1-5p,Discovery-stage epidemiological association,38602070
