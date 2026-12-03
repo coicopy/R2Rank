@@ -1,23 +1,36 @@
-# Model implementation
+# R2Rank training
 
-`src/rna_controlrank/` contains the original HGT encoder, type-decomposed policies, PPO updates, zero-forcing environment, candidates and shared continuations. `experiments/` contains the original prior/incremental-ranking implementation and its imported modules.
+R2Rank learns to select control nodes in a heterogeneous pancreatic cancer RNA network. A heterogeneous graph transformer (HGT) encodes the current network state. A policy trained with proximal policy optimization (PPO) first selects an RNA type and then a node of that type. Two reference policies provide a prior ranking. Matched zero-forcing simulations estimate the additional coverage attributable to each candidate, and an incremental ranker uses this evidence to refine the prior.
 
-The final incremental ranker is `experiments/v20_global_supervision_20261101/run_v20.py`. The import chain is V20 → V12 → V108 → V103 → V102 → V101 → V10 → V7 → V5. These version names record source inheritance; they are not multiple proposed final models. The final simulation-bank implementation is `experiments/v20_global_supervision_20261101/build.py`.
+## Reproduce the published ranking
 
-## Prepare an isolated historical workspace
+From the repository root, run the following commands with Python 3.11. Replace the archive path with the location of the extracted reproducibility package and choose a new output directory.
 
 ```bash
-python Train/prepare_workspace.py --assets "../R2Rank_Repository_Package_20261128" --out "../R2Rank_training_workspace"
+python -m pip install -r requirements.txt
+python run.py reproduce --assets "../R2Rank_Repository_Package_20261128" --out outputs/replay_01
 ```
 
-This copies the archived implementation and its data/model dependencies to a new directory, overlays the source code in this repository, and verifies the copies. It refuses an existing destination. Preparation does not train or execute the scientific scripts.
+This command reconstructs the ranking from the saved prior scores and the mean of the five fitted score corrections. It runs on CPU without retraining. The output file `R2Rank_reconstructed_ranking.csv` contains 3,164 RNAs. The first 100, 200 and 500 candidates contain 82, 147 and 239 reference RNAs, respectively.
 
-The archived environment used a CUDA-enabled PyTorch build; several historical training paths assume `cuda:0`. Install `requirements-model.txt` with a suitable PyTorch build before optional training. From the prepared workspace, the original D-stage command is:
+## Training implementation
+
+| Stage | Source files |
+| --- | --- |
+| Heterogeneous graph encoding, type-aware policy and PPO | [Graph encoder](src/rna_controlrank/graph_encoder.py), [policy](src/rna_controlrank/policy.py), [PPO](src/rna_controlrank/ppo.py) |
+| Shared policy training and reference policies | [Shared policy](src/rna_controlrank/train_shared_base.py), [type warm-up](src/rna_controlrank/train_type_warmup.py), [reference A](src/rna_controlrank/train_reference_a.py), [reference B](src/rna_controlrank/train_reference_b.py) |
+| Matched zero-forcing simulations | [Build the simulation evidence](experiments/v20_global_supervision_20261101/build.py) |
+| Constrained incremental ranking | [Train the final ranker](experiments/v20_global_supervision_20261101/run_v20.py) |
+
+## Train the incremental ranker
+
+This stage uses a CUDA-enabled PyTorch installation with a GPU available as `cuda:0`. From the repository root, install the model dependencies and prepare a new workspace using the extracted archive:
 
 ```bash
+python -m pip install -r requirements-model.txt
+python Train/prepare_workspace.py --assets "../R2Rank_Repository_Package_20261128" --out "../R2Rank_training_workspace"
+cd "../R2Rank_training_workspace"
 python experiments/v20_global_supervision_20261101/run_v20.py --mode train
 ```
 
-This performs 600 updates per incremental-ranking seed using frozen upstream assets and cached evidence. It creates a new result directory and refuses an existing output. The `--mode check` option also performs optimizer updates; it is not a read-only verification command.
-
-Upstream policy-stage source files are `train_shared_base.py`, `train_type_warmup.py`, `train_reference_a.py` and `train_reference_b.py`. Their original CLI is in `src/rna_controlrank/cli.py`. Full end-to-end training has not been rerun as part of repository preparation. Use the tested `run.py reproduce` entry point to reconstruct the frozen manuscript results exactly.
+The ranker performs 600 optimizer updates for each of five seeds using frozen upstream models and cached simulation evidence. Each seed's final correction is the average of the corrections saved at the ends of the last ten training cycles. 
