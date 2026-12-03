@@ -1,6 +1,6 @@
 # Pancreatic cancer RNA network and evaluation data
 
-R2Rank uses a fixed heterogeneous network of 3,164 RNAs (643 lncRNAs, 168 miRNAs, and 2,353 mRNAs) and 77,258 undirected edges. The processed network is based on the [HATZFS pancreatic cancer network](https://github.com/HongJieTongXue/HATZFS/tree/master/data/PAAD_network). The files here provide the exact node ordering, graph and subgraphs used in R2Rank.
+R2Rank uses a fixed heterogeneous network of 3,164 RNAs (643 lncRNAs, 168 miRNAs, and 2,353 mRNAs) and 77,258 undirected edges.  The files here provide the exact node ordering, graph and subgraphs used in R2Rank.
 
 | File | Contents |
 | --- | --- |
