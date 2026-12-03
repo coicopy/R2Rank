@@ -12,9 +12,7 @@ The repository is organized as follows:
 - `Sample/`: verification of the processed network and the fixed 50-node subgraphs.
 - `Train/`: HGT, PPO, reference policies, prior ranking, matched-control simulation and incremental-ranking source code.
 - `Evaluate/`: frozen-ranking reconstruction, performance evaluation and model inspection.
-- `Analysis/`: original external-expression and functional-enrichment analysis scripts.
 - `results/`: final RNA ranking and compact summary tables.
-- `docs/`: detailed running instructions, data provenance and verification notes.
 
 ## 2. Dependencies
 
