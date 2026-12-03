@@ -1,6 +1,7 @@
 # R2Rank: Type-Aware Reinforcement Learning for Zero-Forcing-Guided RNA Prioritization in Pancreatic Cancer
 
-![Uploading fig1（jcim_字号优化版）.png…]()
+<img width="2342" height="2214" alt="fig1（jcim_字号优化版）" src="https://github.com/user-attachments/assets/7e08312a-a5cd-4897-9670-22beb74f7da1" />
+
 
 
 ## 1. Overview
