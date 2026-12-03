@@ -1,6 +1,7 @@
 # R2Rank: Type-Aware Reinforcement Learning for Zero-Forcing-Guided RNA Prioritization in Pancreatic Cancer
 
-![R2Rank framework](assets/framework.png)
+![Uploading fig1（jcim_字号优化版）.png…]()
+
 
 ## 1. Overview
 
