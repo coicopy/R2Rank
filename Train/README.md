@@ -22,15 +22,4 @@ This command reconstructs the ranking from the saved prior scores and the mean o
 | Matched zero-forcing simulations | [Build the simulation evidence](experiments/v20_global_supervision_20261101/build.py) |
 | Constrained incremental ranking | [Train the final ranker](experiments/v20_global_supervision_20261101/run_v20.py) |
 
-## Train the incremental ranker
 
-This stage uses a CUDA-enabled PyTorch installation with a GPU available as `cuda:0`. From the repository root, install the model dependencies and prepare a new workspace using the extracted archive:
-
-```bash
-python -m pip install -r requirements-model.txt
-python Train/prepare_workspace.py --assets "../R2Rank_Repository_Package_20261128" --out "../R2Rank_training_workspace"
-cd "../R2Rank_training_workspace"
-python experiments/v20_global_supervision_20261101/run_v20.py --mode train
-```
-
-The ranker performs 600 optimizer updates for each of five seeds using frozen upstream models and cached simulation evidence. Each seed's final correction is the average of the corrections saved at the ends of the last ten training cycles. 
